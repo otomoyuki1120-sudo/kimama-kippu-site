@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>クリスマスのサプライズ</title>
+<meta name="description" content="星をタップすると、何かが起こります。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a2433">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="クリスマスのサプライズが届きました🎄">
+<meta property="og:description" content="星をタップすると、何かが起こります。">
+<meta property="og:url" content="https://otomoyuki1120-sudo.github.io/kimama-kippu-site/christmas/">
+<meta property="og:image" content="https://otomoyuki1120-sudo.github.io/kimama-kippu-site/christmas/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="雪の村に立つ、星のついたクリスマスツリー">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fffaf0;--red:#c8283c;--gold:#ffd873}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;min-height:600px}
+body{margin:0;background:#0b2836;color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit}
+main{position:relative;height:100%;min-height:600px;overflow:hidden;background:linear-gradient(#0a2433,#14414e 55%,#3d7680)}
+main>*{position:absolute}
+.dawn{inset:0;opacity:0;transition:opacity 4s;background:linear-gradient(#0d3040,#1c5a66 34%,#5b9390 52%,#f6bd92 74%)}
+canvas{inset:0;width:100%;height:100%;pointer-events:none}
+#moon{left:8%;top:29%;width:clamp(46px,9vmin,84px);aspect-ratio:1;border-radius:50%;background:#f6edcf;box-shadow:inset -9px -7px 0 #ddd0a8}
+.land{overflow:visible;left:0;bottom:0;width:100%;height:46%}
+.win{fill:#28434d;transition:fill .8s}
+#tree{left:50%;bottom:max(76px,12%);height:min(60%,146vw);aspect-ratio:400/560;transform:translateX(-50%);transform-origin:50% 100%;transition:transform 2s cubic-bezier(.4,0,.2,1)}
+#tree>svg{width:100%;height:100%;display:block;overflow:visible;position:relative}
+.glow{position:absolute;inset:-22% -40% 0;opacity:0;transition:opacity 2.5s;background:radial-gradient(closest-side,#ffe3a088,#ffd87333 50%,transparent)}
+.night{transition:opacity 2s}
+.bulb{opacity:.28;transition:opacity .5s}
+.halo{opacity:0;transition:opacity .6s}
+#star{position:absolute;left:50%;top:-4%;width:31%;aspect-ratio:1;transform:translateX(-50%);border:0;padding:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+#star svg{width:100%;height:100%;display:block;overflow:visible;animation:beat 1.8s ease-in-out infinite}
+#star .face{fill:#d9c48a;transition:fill .5s}#star .shade{fill:#b39b5f;transition:fill .5s}
+#star .ring{fill:none;stroke:#ffeeb8;stroke-width:1.5;transform-origin:50px 50px;animation:ring 1.8s ease-out infinite}
+@keyframes beat{50%{transform:scale(1.1)}}
+@keyframes ring{from{transform:scale(.5);opacity:.9}to{transform:scale(1.25);opacity:0}}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.text{left:0;right:0;top:max(5.5%,env(safe-area-inset-top));padding:0 max(24px,env(safe-area-inset-left));text-align:center;transition:opacity .8s,transform 1.2s}
+h1,h2{font-family:"Kaisei Decol","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+#before h1{font-size:clamp(25px,6.6vmin,42px)}
+#before p{margin:8px 0 0;font-size:17px}
+#after{opacity:0;transform:translateY(16px);visibility:hidden}
+#after h2{font-size:clamp(36px,10vmin,64px)}
+#after p{margin:10px auto 0;max-width:24em;font-size:clamp(16px,2.6vmin,20px);white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty}
+#after .who{font-weight:700;margin-top:4px}
+#sleigh{top:38%;left:0;width:clamp(150px,30vmin,250px);transform:translateX(-110%);visibility:hidden}
+.acts{left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;padding:0 16px;opacity:0;visibility:hidden;transition:opacity .8s}
+.btn{min-height:48px;border:0;border-radius:24px;padding:10px 22px;font-weight:700;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;text-align:center;line-height:1.5}
+.btn:hover{background:#ad1d30}
+.alt{background:#fff;color:#173b46}.alt:hover{background:#e3eff0}
+#mute{right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:50%;background:#173b46;color:#fff;cursor:pointer;display:grid;place-items:center;visibility:hidden}
+#mute svg{width:22px}#mute[aria-pressed=true] .wave{display:none}#mute[aria-pressed=false] .off{display:none}
+.on .dawn,.on .glow{opacity:1}.on .night{opacity:0}
+.on .bulb,.on .halo{opacity:1}.on .win{fill:#ffd873}
+.on #star .face{fill:#ffe07a}.on #star .shade{fill:#f5b53c}.on #star .ring,.on #star svg{animation:none}.on .ring{opacity:0}
+.on #before{opacity:0;transform:translateY(-14px)}
+.on #mute{visibility:visible}
+.said #tree{transform:translateX(-50%) scale(.8)}
+.said #after{opacity:1;transform:none;visibility:visible}
+.fly #sleigh{visibility:visible;animation:fly 9s linear forwards}
+@keyframes fly{to{transform:translate(105vw,-13vh) rotate(-5deg)}}
+#after h2 span{display:inline-block}
+.pal{border:0;padding:0;background:none;cursor:pointer;visibility:hidden;bottom:max(74px,10.5%);-webkit-tap-highlight-color:transparent}
+.pal svg{display:block;width:100%;overflow:visible}
+#cat{right:calc(50% + min(13vw,13vh));width:min(35vw,25vh)}
+#chick{left:calc(50% + min(17vw,15vh));width:min(23vw,16vh)}
+.pals .pal{visibility:visible}
+.pals #cat{animation:cat 1.7s linear both}.pals #chick{animation:chick 1.7s .5s linear both}
+@keyframes cat{0%{transform:translate(-75vw,0)}12%{transform:translate(-62vw,-26%)}25%{transform:translate(-49vw,0)}37%{transform:translate(-37vw,-26%)}50%{transform:translate(-24vw,0)}62%{transform:translate(-12vw,-26%)}75%{transform:none}85%{transform:translateY(-9%)}100%{transform:none}}
+@keyframes chick{0%{transform:translate(75vw,0)}12%{transform:translate(62vw,-45%)}25%{transform:translate(49vw,0)}37%{transform:translate(37vw,-45%)}50%{transform:translate(24vw,0)}62%{transform:translate(12vw,-45%)}75%{transform:none}85%{transform:translateY(-18%)}100%{transform:none}}
+.pals .bob{transform-box:fill-box;transform-origin:50% 100%;animation:bob 1.12s ease-in-out infinite}
+.pals .wave2{animation:wave 1.12s ease-in-out infinite;transform-origin:150px 158px}
+.pals .tail{animation:tail 2.24s ease-in-out infinite;transform-origin:52px 212px}
+.pals .flap{animation:tail .56s ease-in-out infinite;transform-origin:104px 84px}
+.blink{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes bob{50%{transform:scale(1.03,.96)}}
+@keyframes wave{50%{transform:rotate(16deg)}}
+@keyframes tail{50%{transform:rotate(-13deg)}}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.bub{position:absolute;left:50%;bottom:102%;transform:translateX(-50%) scale(0);transform-origin:50% 100%;transition:transform .22s;background:#fff;color:#23343a;font-weight:700;border-radius:18px;padding:5px 15px;white-space:nowrap}
+.bub.show{transform:translateX(-50%) scale(1)}
+#cat .bub,#chick .bub{transform:scale(0)}#cat .bub{left:0;transform-origin:35% 100%}#chick .bub{left:auto;right:0;transform-origin:65% 100%}#cat .bub.show,#chick .bub.show{transform:none}
+.done .acts{opacity:1;visibility:visible}
+dialog{width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:0;border-radius:18px;padding:22px;background:#fffaf2;color:#23343a;color-scheme:light}
+dialog::backdrop{background:#06191fb8}
+dialog h2{font-size:26px;color:#a91c30;padding-right:44px}
+label{display:block;margin-top:14px;font-weight:700}
+label small{font-weight:500;font-size:14px;color:#52656b}
+input,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;font-size:16px;border:1.5px solid #8fa3a8;border-radius:10px;background:#fff;color:inherit}
+textarea{resize:none;height:88px;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:44px;border:1.5px solid #8fa3a8;border-radius:22px;background:none;color:inherit;padding:6px 15px;cursor:pointer}.chip:hover{background:#efe6d8}
+dialog .row .btn{flex:1 1 140px;padding-inline:10px}
+.line{background:#067a3e}.line:hover{background:#056332}
+dialog .alt{background:#e3ecec}dialog .alt:hover{background:#d0dfdf}
+#x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer}
+#url{font-size:14px;color:#52656b}
+#note{min-height:1.7em;margin:8px 0 0;font-size:15px}
+@media(prefers-reduced-motion:reduce){*,#star svg,#star .ring{animation:none!important;transition:none!important}#sleigh{display:none}}
+</style></head><body>
+<main id="card">
+ <div class="dawn"></div>
+ <canvas id="sky"></canvas>
+ <div id="moon"></div>
+ <svg id="sleigh" viewBox="0 0 260 80" aria-hidden="true"></svg>
+ <svg class="land" id="land" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+ <div id="tree"><div class="glow"></div><svg id="fir" viewBox="0 0 400 560" aria-hidden="true"></svg>
+  <button id="star" aria-label="星をタップしてサプライズを開く"><svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="48"/><g id="starshape"></g></svg></button></div>
+ <button class="pal" id="cat" aria-label="ハチワレ猫をなでる"><span class="bub"></span><svg viewBox="0 0 200 250" aria-hidden="true">
+  <ellipse cx="100" cy="240" rx="84" ry="10" fill="#8fb3bb"/>
+  <g class="bob"><path class="tail" d="M52 218Q2 214 14 164Q18 148 28 152Q37 157 33 170Q28 194 62 196Z" fill="#2c303c"/>
+  <path d="M100 118Q156 124 160 200Q162 240 132 241H68Q38 240 40 200Q44 124 100 118Z" fill="#2c303c"/>
+  <path d="M100 136Q128 142 128 196Q126 230 100 232Q74 230 72 196Q72 142 100 136Z" fill="#fff"/>
+  <path d="M62 178Q58 214 58 230Q60 242 76 242Q94 242 93 229Q92 206 86 178Z" fill="#2c303c"/><path d="M58 222Q57 243 76 243Q95 243 93 222Q76 214 58 222Z" fill="#fff"/><path d="M70 234v7M81 234v7" stroke="#b9c4c9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M108 222Q106 243 126 243Q145 243 143 222Q126 214 108 222Z" fill="#fff"/><path d="M120 234v7M131 234v7" stroke="#b9c4c9" stroke-width="2" stroke-linecap="round"/>
+  <g class="wave2"><path d="M134 158Q160 164 170 126L188 131Q184 188 144 186Z" fill="#2c303c"/><ellipse cx="180" cy="121" rx="15" ry="17" fill="#fff"/><ellipse cx="181" cy="125" rx="6" ry="5" fill="#f3a5a8"/><circle cx="173" cy="114" r="2.8" fill="#f3a5a8"/><circle cx="181" cy="111" r="2.8" fill="#f3a5a8"/><circle cx="189" cy="115" r="2.8" fill="#f3a5a8"/></g>
+  <path d="M34 66L32 14Q34 7 41 11L82 38Z" fill="#2c303c"/><path d="M166 66L168 14Q166 7 159 11L118 38Z" fill="#2c303c"/><path d="M42 48L41 23L62 37Z" fill="#f3a5a8"/><path d="M158 48L159 23L138 37Z" fill="#f3a5a8"/>
+  <path d="M100 28Q172 30 174 88Q172 138 100 138Q28 138 26 88Q28 30 100 28Z" fill="#2c303c"/>
+  <path d="M100 42Q105 76 132 91Q154 100 164 113Q146 138 100 138Q54 138 36 113Q46 100 68 91Q95 76 100 42Z" fill="#fff"/>
+  <g class="blink"><ellipse cx="66" cy="86" rx="13" ry="14.5" fill="#ffd95e"/><ellipse cx="67" cy="87" rx="9.5" ry="12" fill="#15171e"/><circle cx="71" cy="81" r="4" fill="#fff"/><ellipse cx="134" cy="86" rx="13" ry="14.5" fill="#ffd95e"/><ellipse cx="133" cy="87" rx="9.5" ry="12" fill="#15171e"/><circle cx="137" cy="81" r="4" fill="#fff"/></g>
+  <ellipse cx="54" cy="112" rx="9" ry="5.5" fill="#f9c3c1"/><ellipse cx="146" cy="112" rx="9" ry="5.5" fill="#f9c3c1"/>
+  <path d="M93 102Q100 98 107 102Q105 109 100 110Q95 109 93 102Z" fill="#ee8488"/><path d="M100 110Q99 120 88 118M100 110Q101 120 112 118" fill="none" stroke="#2c303c" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M42 104L14 99M42 111L15 114M158 104L186 99M158 111L185 114" stroke="#dfe8ea" stroke-width="2" stroke-linecap="round"/>
+  <path d="M46 131Q100 152 154 131Q162 141 153 149Q100 168 47 149Q38 141 46 131Z" fill="#c8283c"/><path d="M62 150L84 156L78 196L56 190Z" fill="#a91c30"/><path d="M58 178l22 6" stroke="#fff3dc" stroke-width="5"/>
+  <path d="M68 34Q76-10 116-14Q146-12 154 16Q136 6 128 10Q134 20 134 34Q100 22 68 34Z" fill="#c8283c"/><path d="M128 10Q134 20 134 34L118 30Q120 14 116 2Z" fill="#9c1a2d"/><path d="M62 36Q100 18 139 35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="155" cy="19" r="10" fill="#fff"/></g></svg></button>
+ <button class="pal" id="chick" aria-label="ひよこをなでる"><span class="bub"></span><svg viewBox="0 0 130 140" aria-hidden="true">
+  <ellipse cx="65" cy="133" rx="46" ry="7" fill="#8fb3bb"/><path d="M50 118v13M50 131l-9 3M50 131l7 3M80 118v13M80 131l-7 3M80 131l9 3" stroke="#e8842c" stroke-width="5" stroke-linecap="round"/>
+  <g class="bob"><path d="M65 20Q56 10 60 2M65 20Q66 8 74 5" fill="none" stroke="#f3b92e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M65 16Q104 18 110 62Q120 122 65 124Q10 122 20 62Q26 18 65 16Z" fill="#ffd84d"/><path d="M92 28Q108 42 110 62Q120 122 65 124Q50 123 40 119Q96 112 98 66Q98 44 92 28Z" fill="#f3b92e"/>
+  <path d="M26 78Q4 84 8 102Q26 108 36 90Z" fill="#f3b92e"/><path class="flap" d="M104 78Q128 74 126 56Q108 54 97 72Z" fill="#ffd84d" stroke="#f3b92e" stroke-width="2"/>
+  <g class="blink"><circle cx="45" cy="53" r="6.5" fill="#23232b"/><circle cx="47.500" cy="50.500" r="2.300" fill="#fff"/><circle cx="85" cy="53" r="6.5" fill="#23232b"/><circle cx="87.500" cy="50.500" r="2.300" fill="#fff"/></g>
+  <ellipse cx="34" cy="65" rx="7" ry="4.500" fill="#ff9f7a"/><ellipse cx="96" cy="65" rx="7" ry="4.500" fill="#ff9f7a"/><path d="M54 59Q65 50 76 59Q65 66 54 59Z" fill="#f08a2c"/><path d="M56 61Q65 74 74 61Q65 66 56 61Z" fill="#cf6417"/>
+  <path d="M22 78Q65 98 108 78Q114 86 108 93Q65 112 22 93Q16 86 22 78Z" fill="#1f7a55"/><path d="M78 96L95 92L100 118L83 121Z" fill="#135a43"/><path d="M82 110l16-3" stroke="#fff3dc" stroke-width="4"/>
+  <path d="M22 46Q24 12 65 11Q106 12 108 46" fill="none" stroke="#c8283c" stroke-width="5"/><ellipse cx="21" cy="52" rx="8" ry="12" fill="#c8283c"/><ellipse cx="109" cy="52" rx="8" ry="12" fill="#c8283c"/></g></svg></button>
+ <canvas id="snow"></canvas>
+ <div class="text" id="before"><h1 id="hello">クリスマスのサプライズです</h1><p>星をタップしてみてください</p></div>
+ <div class="text" id="after" aria-live="polite"><h2><span>メリー</span><span>クリスマス！</span></h2><p id="say"></p><p class="who" id="who"></p></div>
+ <button id="mute" aria-label="音を消す" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wave" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+ <div class="acts"><button class="btn" id="make">自分の名前で作る</button><button class="btn alt" id="again">もう一度見る</button></div>
+</main>
+<dialog id="maker" aria-labelledby="mt">
+ <button id="x" aria-label="閉じる">×</button>
+ <h2 id="mt">サプライズを作る</h2>
+ <label>贈る相手 <small>空欄でもOK</small><input id="to" maxlength="16" placeholder="例：みんな" autocomplete="off"></label>
+ <label>あなたの名前<input id="from" maxlength="16" placeholder="例：サンタ" autocomplete="off"></label>
+ <label>メッセージ <small>60文字まで</small><textarea id="msg" maxlength="60"></textarea></label>
+ <div class="row" id="chips"></div>
+ <label>贈るリンク<input id="url" readonly></label>
+ <div class="row"><a class="btn line" id="line" target="_blank" rel="noopener">LINEで送る</a><button class="btn" id="copy">リンクをコピー</button><button class="btn alt" id="try">この内容で見てみる</button></div>
+ <p id="note" role="status"></p>
+</dialog>
+<script>{
+const $=i=>document.getElementById(i),card=$('card'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ファイルを直接開いたときだけ使う公開先のURL。ふだんはページ自身のURLを使う
+const HOME='https://otomoyuki1120-sudo.github.io/kimama-kippu-site/christmas/';
+const base=/^https?:$/.test(location.protocol)?location.href.split('#')[0]:HOME;
+const PRE={'あたたかい':'あたたかな夜と、うれしい朝が\n届きますように。','ありがとう':'今年もたくさんありがとう。\nすてきなクリスマスを！','たのしい':'おいしいものをいっぱい食べて\n最高のクリスマスにしてね！'};
+const DEF=PRE['あたたかい'];
+
+// 名前とメッセージは英数字だけにしてリンクの # の後ろに入れる
+// かな・記号・英数字は2文字、漢字などは z+3文字。定型文は番号1文字
+const Z='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',z=(n,l)=>l?z(n/62|0,l-1)+Z[n%62]:'',uz=t=>[...t].reduce((a,c)=>a*62+Z.indexOf(c),0);
+const enc=s=>[...Array(s.length)].map((_,i)=>{const c=s.charCodeAt(i);return c<128?z(c,2):c>=0x3000&&c<0x3100?z(c-0x3000+128,2):'z'+z(c,3)}).join('');
+const dec=s=>(s.match(/z.{3}|[^z]./g)||[]).map(t=>{const n=uz(t[0]=='z'?t.slice(1):t);return String.fromCharCode(t[0]=='z'?n:n<128?n:n-128+0x3000)}).join('');
+const LIST=Object.values(PRE),encM=m=>m===DEF||!m?'':LIST.includes(m)?''+LIST.indexOf(m):enc(m),decM=t=>t.length==1?LIST[t]||'':dec(t);
+const read=()=>{const m=/^#c-([0-9a-zA-Z]*)-([0-9a-zA-Z]*)-([0-9a-zA-Z]*)$/.exec(location.hash);return m?{to:dec(m[1]).slice(0,16),from:dec(m[2]).slice(0,16),msg:decM(m[3]).slice(0,60)}:{to:'',from:'',msg:''}};
+let now=read();
+const san=n=>/(さん|くん|君|ちゃん|様|さま|先生|みんな|皆さん|へ)$/.test(n)?n.replace(/へ$/,''):n+'さん';
+function fill(){
+ $('hello').textContent=now.to?san(now.to)+'へ、クリスマスのサプライズです':'クリスマスのサプライズです';
+ $('say').textContent=now.msg||DEF;$('who').textContent=now.from?now.from+'より':'';
+}
+
+// ---- 絵 ----
+const pts=(cx,cy,R,r)=>[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;return[cx+q*Math.cos(a),cy+q*Math.sin(a)]});
+const P=pts(50,52,40,18);
+$('starshape').innerHTML=`<polygon class="face" points="${P}" stroke="#fff3c9" stroke-width="2" stroke-linejoin="round"/>`+[0,2,4,6,8].map(i=>`<polygon class="shade" points="50,52 ${P[i]} ${P[(i+1)%10]}"/>`).join('');
+const COL=['#ff5a5f','#ffd34d','#6fd3ff','#ffffff','#ff9d42'];
+let f='<ellipse cx="200" cy="540" rx="185" ry="17" fill="#8fb3bb"/><path d="M178 470h44l6 68q-28 10-56 0z" fill="#6a4030"/><path d="M203 470h19l6 68q-12 5-22 5z" fill="#4c2b22"/>',bulbs='',shade='';
+[[370,500,176],[285,414,148],[205,326,118],[130,238,87],[62,152,55]].forEach(([t,b,w],k)=>{
+ const n=6-(k>>1),s=2*w/n;let e='';
+ for(let i=0;i<n;i++){const x=200+w-s*i,y=b+Math.sin((i+1)/n*Math.PI)*13;e+=`Q${x-s/2} ${b+30+Math.sin((i+.5)/n*Math.PI)*8} ${x-s} ${y}`}
+ const d=`M200 ${t-40}Q${200+w*.42} ${b-52} ${200+w} ${b}${e}Q${200-w*.42} ${b-52} 200 ${t-40}Z`;
+ f+=`<clipPath id="c${k}"><path d="${d}"/></clipPath><path d="${d}" fill="#1f7a55"/><g clip-path="url(#c${k})"><path d="M200 ${t-50}Q${215+w*.1} ${b-30} ${188+w*.2} ${b+50}H400V${t-50}Z" fill="#135a43"/><path d="M${200-w-6} ${b+6}Q${200-w*.4} ${b-46} 200 ${t-42}L206 ${t-6}Q${200-w*.28} ${b-36} ${200-w*.62} ${b-6}T${200-w-6} ${b+6}Z" fill="#eef8f6"/></g><path d="M${200-w*.9} ${b+17}Q200 ${b+54} ${200+w*.9} ${b+17}" fill="none" stroke="#0a3d31" stroke-width="9" opacity=".35" clip-path="url(#c${Math.max(k-1,0)})"/>`;
+ shade+=`<path d="${d}" fill="#0a2c3a"/>`;
+ const m=8-k;for(let i=0;i<m;i++){const u=(i+.5)/m,x=200+(u*2-1)*w*.72,y=b-30+Math.sin(u*Math.PI)*24,c=COL[(i+k*2)%5],dl=(.5+(4-k)*.38+i*.05).toFixed(2);
+  bulbs+=`<g style="--d:${dl}s"><circle class="halo" cx="${x}" cy="${y}" r="14" fill="${c}" fill-opacity=".3" style="transition-delay:${dl}s"/><circle class="bulb" cx="${x}" cy="${y}" r="${i%3==1?8.5:5.5}" fill="${c}" style="transition-delay:${dl}s"/></g>`}
+});
+const gift=(x,y,w,h,a,b,c)=>`<path d="M${x} ${y}h${w}v${h}h-${w}z" fill="${a}"/><path d="M${x+w*.7} ${y}h${w*.3}v${h}h-${w*.3}z" fill="${b}"/><path d="M${x+w*.42} ${y}h${w*.16}v${h}h-${w*.16}z" fill="${c}"/><path d="M${x-4} ${y-9}h${w+8}v11h-${w+8}z" fill="${a}"/><path d="M${x+w*.5} ${y-9}q-24-22-26-6t26 6q24-22 26-6t-26 6" fill="${c}"/>`;
+$('fir').innerHTML=f+'<g class="night"><g opacity=".34">'+shade+'</g></g>'+bulbs+gift(66,496,58,46,'#c8283c','#9c1a2d','#ffe9b8')+gift(276,486,66,56,'#f2ead8','#d5c8ac','#c8283c')+gift(236,512,42,32,'#e6a93c','#bd8322','#fff6dd');
+
+const hill=(d,a)=>`<path d="${d}" fill="${a}"/>`;
+const fir=(x,y,s,c,e)=>`<path d="M${x} ${y-s*2.5}L${x+s*.8} ${y}H${x-s*.8}Z" fill="${c}"/><path d="M${x} ${y-s*2.5}L${x+s*.8} ${y}H${x+s*.12}Z" fill="${e}"/>`;
+const house=(x,y,w,c,e)=>{const h=w*.62;return `<path d="M${x} ${y-h}h${w}v${h}h-${w}z" fill="${c}"/><path d="M${x+w*.68} ${y-h}h${w*.32}v${h}h-${w*.32}z" fill="${e}"/><path d="M${x+w*.72} ${y-h*1.95}h${w*.13}v${h*.6}h-${w*.13}z" fill="${e}"/><path d="M${x-w*.12} ${y-h*.94}L${x+w*.5} ${y-h*1.85}L${x+w*1.12} ${y-h*.94}Z" fill="#f4faf9"/><path d="M${x+w*.5} ${y-h*1.85}L${x+w*1.12} ${y-h*.94}H${x+w*.68}Z" fill="#c4dcdf"/>`+[.14,.42].map((q,i)=>`<path class="win" style="transition-delay:${(1.2+(x*7%17)/9+i*.3).toFixed(2)}s" d="M${x+w*q} ${y-h*.68}h${w*.17}v${h*.36}h-${w*.17}z"/>`).join('')};
+let L=hill('M0 210Q200 90 420 170T820 130T1230 165T1600 90V500H0Z','#5f97a0')+hill('M0 265Q260 160 560 235T1080 215T1600 190V500H0Z','#8fbcc1');
+for(let i=0;i<26;i++){const x=i*64+(i*37%30);if(x<660||x>930)L+=fir(x,262+(i*53%26),22+(i*29%16),'#2c6a6c','#20545a')}
+L+=hill('M0 320Q300 235 620 300T1100 290T1600 270V500H0Z','#c3dee0');
+[[120,322,88],[300,312,72],[470,322,80],[566,330,62],[985,328,64],[1075,322,84],[1250,312,72],[1420,316,92]].forEach(([x,y,w],i)=>L+=house(x,y,w,...[['#b8473f','#8f332f'],['#d99a4e','#b47833'],['#4f7f8c','#3a6572']][i%3]));
+L+=hill('M0 372Q380 290 800 352T1600 330V500H0Z','#edf6f5')+hill('M0 440Q420 372 900 430T1600 400V500H0Z','#d3e6e8');
+$('land').innerHTML=L;
+
+const deer=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M4 20Q3 11 12 11L30 12Q36 11 38 3L41-3Q47-5 54 1Q56 4 52 5L47 6Q46 16 40 22L52 27L57 34L49 30L36 25L16 24L6 30L-4 40L-1 30L6 24Z"/><path d="M42-3Q36-9 38-18M39-10L32-15M44-3Q46-10 53-15M47-9L46-17" fill="none" stroke="#12323c" stroke-width="2.2" stroke-linecap="round"/></g>`;
+$('sleigh').innerHTML=`<g fill="#12323c"><path d="M8 30Q2 30 5 24Q14 20 18 34Q21 42 34 41Q58 42 62 30L70 26Q74 48 58 55H26Q9 53 8 30Z"/><path d="M12 66H66Q78 66 77 55" fill="none" stroke="#12323c" stroke-width="3.5" stroke-linecap="round"/><path d="M26 54v12M54 54v12" stroke="#12323c" stroke-width="3"/><path d="M16 36Q8 8 27 14Q36 18 32 38Z"/><path d="M36 40Q34 21 47 20Q58 22 59 38Z" fill="#c8283c"/><circle cx="48" cy="15" r="7" fill="#f7d9c0"/><path d="M41 13Q43 2 53 3Q61 6 63 14L56 11Z" fill="#c8283c"/><path d="M43 17Q48 28 56 17Q50 20 43 17Z" fill="#fff"/><path d="M66 32Q110 40 224 24" fill="none" stroke="#12323c" stroke-width="1.6"/>${deer(98,24)}${deer(178,14)}</g>`;
+
+// ---- 雪・星・光の粒 ----
+const sky=$('sky'),snow=$('snow'),g=snow.getContext('2d');let W,H,fl=[],sp=[];
+function size(){
+ const D=Math.min(devicePixelRatio||1,2);W=card.clientWidth;H=card.clientHeight;
+ for(const c of[sky,snow]){c.width=W*D;c.height=H*D;c.getContext('2d').scale(D,D)}
+ const s=sky.getContext('2d');s.fillStyle='#fff';for(let i=0;i<110;i++){s.globalAlpha=.25+(i*31%60)/90;s.beginPath();s.arc((i*.61803%1)*W,(i*.7549%1)*H*.55,.5+(i*17%10)/9,0,7);s.fill()}
+ fl=[...Array(Math.min(130,W*H/5200|0))].map(()=>({x:Math.random()*W,y:Math.random()*H,r:.9+Math.random()*2.5,p:Math.random()*7}));if(calm)draw(0);
+}
+function burst(x,y,n,c){if(calm)return;for(let i=0;i<n;i++){const a=Math.random()*6.3,v=1+Math.random()*6;sp.push({x,y,a:Math.cos(a)*v,b:Math.sin(a)*v-1.5,l:1,c:c||COL[i%5],r:1.5+Math.random()*2.5})}}
+let last=0;
+function draw(t){
+ const k=Math.min((t-last)/16.7,3);last=t;g.clearRect(0,0,W,H);g.fillStyle='#fff';
+ for(const q of fl){q.y+=(.25+q.r*.32)*k;q.x+=Math.sin(t/1500+q.p)*.35*k;if(q.y>H+4){q.y=-4;q.x=Math.random()*W}g.globalAlpha=.4+q.r*.17;g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fill()}
+ sp=sp.filter(q=>q.l>0);for(const q of sp){q.x+=q.a*k;q.y+=q.b*k;q.b+=.07*k;q.a*=.985;q.l-=.011*k;g.globalAlpha=Math.max(q.l,0);g.fillStyle=q.c;g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fill()}
+ g.globalAlpha=1;if(!calm)requestAnimationFrame(draw);
+}
+
+// ---- オルゴール「もみの木」（ドイツ民謡） ----
+let ac,out,quiet=false,voices=[];
+const A=[[60,.5],[65,.75],[65,.25],[65,1.5],[67,.5],[69,.75],[69,.25],[69,1.5],[69,.5],[67,.5],[69,.5],[70,1],[64,1],[67,1],[65,1.5]];
+const B=[[72,.5],[72,.5],[69,.5],[74,1.5],[72,.5],[72,.5],[70,.5],[70,1.5],[70,.5],[70,.5],[67,.5],[72,1.5],[70,.5],[70,.5],[69,.5],[69,1.5]];
+function ping(m,t,v){const h=440*2**((m-69)/12);for(const[r,q,d]of[[1,v,1.9],[4,v*.16,.5]]){const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=h*r;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(q,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(out);o.start(t);o.stop(t+d);voices.push(o)}}
+function hush(){voices.forEach(o=>{try{o.stop()}catch{}});voices=[]}
+function music(){
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(!out){out=ac.createGain();out.connect(ac.destination)}out.gain.value=quiet?0:.5;hush();
+  let t=ac.currentTime+.9;[84,88,91,96].forEach((m,i)=>ping(m,ac.currentTime+.03+i*.08,.16));
+  for(const part of[A,A,B,A]){let b=0;for(const[m,l]of part){ping(m+12,t+b*.56,.3);if(l>=1)ping(m,t+b*.56,.11);b+=l}t+=12*.56}
+ }catch{}
+}
+
+// ---- 進行 ----
+let timers=[];const at=(s,fn)=>timers.push(setTimeout(fn,calm?0:s*1000));
+const mid=()=>{const r=$('star').getBoundingClientRect(),c=card.getBoundingClientRect();return[r.left+r.width/2-c.left,r.top+r.height/2-c.top]};
+function reset(){timers.forEach(clearTimeout);timers=[];hush();turn.cat=turn.chick=0;for(const b of document.querySelectorAll('.bub'))b.classList.remove('show');card.className='';$('star').setAttribute('aria-label','星をタップしてサプライズを開く')}
+function open(){
+ if(card.classList.contains('on')){burst(...mid(),40);if(ac)ping(84+[0,4,7,12][Math.random()*4|0],ac.currentTime,.2);return}
+ card.classList.add('on');$('star').setAttribute('aria-label','星をきらめかせる');music();burst(...mid(),120);
+ at(1,()=>burst(...mid(),50,'#ffe07a'));at(1.8,()=>card.classList.add('pals'));at(3.6,()=>say('chick'));at(4.1,()=>say('cat'));at(2.2,()=>card.classList.add('fly'));at(3,()=>card.classList.add('said'));at(5,()=>card.classList.add('done'));
+}
+const VOICE={cat:['にゃー！','なでてくれるの？','ごろごろ…','メリークリスマスにゃ'],chick:['ぴよ！','ぴよぴよ！','さむくないよ','メリークリスマスぴよ']},turn={cat:0,chick:0},off={};
+function chirp(id){if(!ac||!out)return;const t=ac.currentTime+.02;for(const[d,a,b,c,l,v]of id=='cat'?[[0,520,840,430,.5,.16]]:[[0,2100,3100,2300,.09,.14],[.14,2200,3300,2400,.1,.14]]){
+ const o=ac.createOscillator(),e=ac.createGain(),z=t+d;o.type=id=='cat'?'triangle':'sine';o.frequency.setValueAtTime(a,z);o.frequency.linearRampToValueAtTime(b,z+l*.35);o.frequency.linearRampToValueAtTime(c,z+l);
+ e.gain.setValueAtTime(0,z);e.gain.linearRampToValueAtTime(v,z+l*.2);e.gain.linearRampToValueAtTime(.0001,z+l);o.connect(e).connect(out);o.start(z);o.stop(z+l);voices.push(o)}}
+function say(id){const b=$(id).querySelector('.bub');b.textContent=VOICE[id][turn[id]++%4];b.classList.add('show');clearTimeout(off[id]);off[id]=setTimeout(()=>b.classList.remove('show'),1900);chirp(id)}
+for(const id of['cat','chick'])$(id).onclick=()=>{say(id);const e=$(id).getBoundingClientRect(),c=card.getBoundingClientRect();burst(e.left+e.width/2-c.left,e.top+e.height*.3-c.top,16,'#ff9aa8');if(!calm)$(id).querySelector('svg').animate([{transform:'none'},{transform:'translateY(-16%)'},{transform:'none'}],{duration:380,easing:'ease-out'})};
+$('star').onclick=open;$('again').onclick=()=>{reset();$('star').focus({preventScroll:true})};
+$('mute').onclick=()=>{quiet=!quiet;$('mute').setAttribute('aria-pressed',quiet);if(out)out.gain.value=quiet?0:.5};
+
+// ---- 作る ----
+const maker=$('maker'),val=()=>({to:$('to').value.trim(),from:$('from').value.trim(),msg:$('msg').value.trim()});
+const hash=v=>'#c-'+enc(v.to)+'-'+enc(v.from)+'-'+encM(v.msg);
+function link(){const v=val(),u=base+hash(v);$('url').value=u;$('line').href='https://line.me/R/share?text='+encodeURIComponent('クリスマスのサプライズです🎄\n星をタップしてみてください👇\n'+u);$('note').textContent=''}
+$('chips').innerHTML=Object.keys(PRE).map(k=>`<button type="button" class="chip">${k}</button>`).join('');
+$('chips').onclick=e=>{const m=PRE[e.target.textContent];if(m){$('msg').value=m;$('msg').dispatchEvent(new Event('input',{bubbles:true}))}};
+$('msg').value=DEF;for(const i of['to','from','msg'])$(i).addEventListener('input',link);
+$('make').onclick=()=>{link();maker.showModal()};$('x').onclick=()=>maker.close();
+$('url').onfocus=()=>$('url').select();
+$('copy').onclick=async()=>{link();try{await navigator.clipboard.writeText($('url').value);$('note').textContent='コピーしました。トークに貼り付けて送れます。'}catch{$('url').focus();$('url').select();$('note').textContent='上のリンクを長押ししてコピーしてください。'}};
+$('try').onclick=()=>{now=val();fill();maker.close();reset()};
+addEventListener('hashchange',()=>{now=read();fill();reset()});
+addEventListener('resize',()=>{if(card.clientWidth!==W||card.clientHeight!==H)size()});
+fill();link();size();if(!calm)requestAnimationFrame(draw);
+}</script>
+</body></html>
